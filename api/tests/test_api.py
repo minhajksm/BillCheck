@@ -121,7 +121,7 @@ def test_upload_rejects_too_many_pages(
 # --- what the browser is allowed to ask for ----------------------------------
 
 
-@pytest.mark.parametrize("method", ["GET", "POST", "PATCH", "DELETE"])
+@pytest.mark.parametrize("method", ["GET", "POST", "PUT", "PATCH", "DELETE"])
 def test_the_browser_may_use_every_method_the_api_answers(client: TestClient, method: str):
     """The app runs in a browser, which asks permission before a PATCH or a
     DELETE and never sends the request if the answer is no.
@@ -142,6 +142,23 @@ def test_the_browser_may_use_every_method_the_api_answers(client: TestClient, me
 
     assert response.status_code == 200, f"the browser cannot send a {method}: {response.text}"
     assert method in response.headers.get("access-control-allow-methods", "")
+
+
+def test_cors_lists_every_method_a_route_uses():
+    """The list above is typed by hand, so it cannot catch a method nobody thought of.
+
+    PUT /members/{id}/facts shipped missing from CORS for that reason: every
+    test called the route directly, and the browser's preflight got a 400.
+    This reads the methods off the routes themselves.
+    """
+    from fastapi.routing import APIRoute
+
+    from main import app
+
+    used = {m for r in app.routes if isinstance(r, APIRoute) for m in r.methods} - {"HEAD", "OPTIONS"}
+    cors = next(m for m in app.user_middleware if m.cls.__name__ == "CORSMiddleware")
+    allowed = set(cors.kwargs["allow_methods"])
+    assert used <= allowed, f"routes the browser cannot reach: {sorted(used - allowed)}"
 
 
 def test_a_bill_that_cannot_be_read_says_why_in_the_log(

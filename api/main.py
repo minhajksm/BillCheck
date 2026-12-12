@@ -24,7 +24,7 @@ app.add_middleware(
     # Every method the API answers. One missing is invisible from the tests,
     # which call endpoints directly, and fatal in the browser, which asks
     # permission first: the app never gets to send the request at all.
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type", "X-Android-Id"],
 )
 
