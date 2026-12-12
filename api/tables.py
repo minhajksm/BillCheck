@@ -115,6 +115,7 @@ class Member(Base):
     lab_reports: Mapped[list["LabReport"]] = relationship(
         back_populates="member", cascade="all, delete-orphan"
     )
+    covers: Mapped[list["Cover"]] = relationship(back_populates="member", cascade="all, delete-orphan")
 
 
 class MemberFollower(Base):
@@ -450,3 +451,28 @@ class LabReport(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, index=True)
 
     member: Mapped[Member | None] = relationship(back_populates="lab_reports")
+
+
+class Cover(Base):
+    """What a member is covered by, as far as choosing between covers needs.
+
+    The kind, who provides it and the few terms that change which cover to
+    use. No policy number: nothing here needs one, and a number is something
+    to lose.
+    """
+
+    __tablename__ = "covers"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    member_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("members.id", ondelete="CASCADE"), index=True)
+    # One of stack.CoverKind.
+    kind: Mapped[str] = mapped_column(String(20))
+    provider: Mapped[str | None] = mapped_column(String(80))
+    # None is "the family doesn't know yet", which the plan asks about.
+    room_rent_capped: Mapped[bool | None] = mapped_column(Boolean)
+    deductible: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
+    copay_percent: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
+    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+
+    member: Mapped[Member] = relationship(back_populates="covers")

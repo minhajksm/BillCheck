@@ -82,3 +82,13 @@ The owner described Q6 as "verified enough to code". It is coded, but its rules 
 ## Where the code stands
 
 `data/rules/stack-70plus-maharashtra.json` holds the rules; `api/stack.py` is the pure `plan_stack` function; `api/tests/test_stack.py` covers it. Nothing is wired to an endpoint, table or screen. A rule becomes an instruction only when it has both `source` and `verified_on`.
+
+## Covers table and endpoints (built)
+
+Behind `ENABLE_STACK_OPTIMIZER` (off by default; the routes answer 404 until it is on).
+
+- `GET/POST /members/{id}/covers`, `DELETE /members/{id}/covers/{cover_id}`: shared with everyone who follows the member. To change a cover, delete it and add it again.
+- `POST /members/{id}/stack` with `admission_type`, `wants_private_room` and `state` returns the plan from `stack.plan_stack`: a mode, steps (i18n key, params, and the rule's source, `verified_on` and `check_at`), and the questions still to ask. It needs the member's date of birth.
+- Table `covers` (migration `e5a9c3d17b24`), row level security on. No policy number, Aadhaar or ration-card number is stored.
+
+Before switching it on for families: verified rules in `data/rules`, `site/privacy.html` updated for covers, and a consent step. None of those is done.

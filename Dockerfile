@@ -49,6 +49,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY api/ ./
 COPY data/samples/ /srv/data/samples/
+COPY data/rules/ /srv/data/rules/
 
 # Nothing here needs root, and a container that cannot write to its own code
 # is one less thing to reason about.

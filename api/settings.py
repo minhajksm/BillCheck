@@ -73,6 +73,16 @@ class Settings(BaseSettings):
     # Claude call, so this caps what one account can run up. A family adding
     # one bill a day per case stays far below it.
     bill_uploads_per_day: int = 20
+    # The cover decision helper (covers on a member, and which one to use for
+    # an admission). Off, its routes answer 404 as if they did not exist, so
+    # the deployed app is unchanged until it is switched on. Not to be turned
+    # on for families before data/rules has verified rules, the privacy page
+    # covers what it keeps, and consent is asked for.
+    enable_stack_optimizer: bool = False
+    stack_rules_path: str = "../data/rules/stack-70plus-maharashtra.json"
+    # Lets a rule with no source and verification date read as an instruction.
+    # For the tests; production refuses to start with it on.
+    allow_unverified_stack_rules: bool = False
     # Origins allowed to call the API from a browser (Expo web dev server).
     cors_origins: list[str] = ["http://localhost:8081"]
 
@@ -87,6 +97,10 @@ class Settings(BaseSettings):
                 )
             if self.ocr_provider == "stub":
                 raise ValueError("OCR_PROVIDER=stub returns a sample bill instead of reading the real one.")
+            if self.allow_unverified_stack_rules:
+                raise ValueError(
+                    "ALLOW_UNVERIFIED_STACK_RULES=true would tell families unverified scheme rules as fact."
+                )
             if self.review_keep_all:
                 raise ValueError(
                     "REVIEW_KEEP_ALL=true shows families questions the rows already contradicted."

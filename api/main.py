@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import auth
 import bills
 import cases
+import covers
 import lab
 import members
 from models import HealthResponse
@@ -31,6 +32,7 @@ app.include_router(cases.router)
 app.include_router(bills.router)
 app.include_router(lab.router)
 app.include_router(members.router)
+app.include_router(covers.router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["meta"])
