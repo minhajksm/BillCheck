@@ -1,0 +1,81 @@
+{
+  "_comment": "Eligibility facts for the first release: PM-JAY 70+, MJPJAY, ESIC. One fact per rule, worded as the sources word it, no inference. NONE IS VERIFIED. `reported_by` lists the secondary pages each was taken from, so whoever verifies knows where it came from; it is not a source. To verify a rule, check it against `check_at`, then fill `source` (the official document) and `verified_on` (YYYY-MM-DD). Until both are set the app shows the finding as unverified. See docs/eligibility-from-documents.md.",
+  "rules": [
+    {
+      "id": "PMJAY70-ELIG",
+      "summary": "A person aged 70 or over is eligible for AB PM-JAY cover irrespective of income. The cover is up to Rs 5 lakh a year: as a top-up for themselves where the family is already under PM-JAY, otherwise on a family basis.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["PIB / Cabinet note approving PM-JAY for 70+", "NHA guidelines on expansion of AB PM-JAY to senior citizens of 70 years and above"],
+      "reported_by": ["https://www.pmindia.gov.in/en/news_updates/cabinet-approves-health-coverage-to-all-senior-citizens-of-the-age-70-years-and-above-irrespective-of-income-under-ayushman-bharat-pradhan-mantri-jan-arogya-yojana-ab-pm-jay/ (cabinet wording as quoted in search results; page not opened)"]
+    },
+    {
+      "id": "PMJAY70-OTHER-COVER",
+      "summary": "A person aged 70 or over who has private health insurance or ESIC cover remains eligible for AB PM-JAY (70+).",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA guidelines on expansion of AB PM-JAY to senior citizens of 70 years and above"],
+      "reported_by": ["https://www.manipalcigna.com/blog/ayushman-bharat-eligibility-for-people-above-70", "https://www.bestworstinsurance.com/in/senior-health/government-schemes"],
+      "note": "Blogs only; low confidence."
+    },
+    {
+      "id": "MJPJAY-STATE",
+      "summary": "MJPJAY is Maharashtra's state health scheme, integrated with AB PM-JAY since 1 July 2024.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["jeevandayee.gov.in", "Maharashtra State Health Assurance Society notice or Government Resolution"],
+      "reported_by": ["https://www.coversure.in/blog/health-insurance/mahatma-jyotirao-phule-jan-arogya-yojana-maharashtra/", "https://www.schemewala.com/scheme/mjpjay-jan-arogya-yojana-maharashtra"],
+      "note": "Sources conflict on whether it is universal for all residents or integrated only."
+    },
+    {
+      "id": "MJPJAY-CARDS",
+      "summary": "Families holding a Yellow, Orange, Antyodaya (AAY) or Annapurna ration card in Maharashtra are reported eligible for MJPJAY.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["jeevandayee.gov.in (eligibility and enrolment guidelines)", "https://myscheme.gov.in/schemes/mjpjay"],
+      "reported_by": ["https://www.joinditto.in/articles/health-insurance/mahatma-jyotiba-phule-jan-arogya-yojana-mjpjay/", "https://www.policybazaar.com/health-insurance/govt-scheme/mahatma-jyotirao-phule-jan-arogya"]
+    },
+    {
+      "id": "MJPJAY-WHITE",
+      "summary": "Whether a White (APL) ration card qualifies for MJPJAY is reported inconsistently: one source says white-card holders are not eligible; others describe a separate category for families of government and semi-government employees, and for white-card farmers in distressed districts (decided on a white ration card with a 7/12 extract).",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["jeevandayee.gov.in", "Maharashtra GR on MJPJAY categories"],
+      "reported_by": ["https://myscheme.gov.in/schemes/mjpjay (as summarised in search results)", "https://www.policybazaar.com/health-insurance/govt-scheme/ayushman-bharat-yojana/maharashtra/"],
+      "note": "Disputed. The app must not say eligible or not eligible."
+    },
+    {
+      "id": "MJPJAY-DESK",
+      "summary": "MJPJAY and PM-JAY documents are verified at the hospital's Arogyamitra helpdesk. The original ration card and a photo ID are asked for; a photocopy of Aadhaar is reported as not accepted.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["MJPJAY enrolment guidelines on jeevandayee.gov.in"],
+      "reported_by": ["https://www.jeevandayee.gov.in/MJPJAY/RGJAYDocuments/ENROLLMENT_GUIDELINES_21_11_2014.pdf (2014 guidelines, found in search, not opened)"],
+      "note": "2014 document; may be out of date."
+    },
+    {
+      "id": "ESIC-WAGE",
+      "summary": "Employees in covered establishments earning up to Rs 21,000 a month (Rs 25,000 for a person with disability) are covered under the ESI Act.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["Ministry of Labour and Employment / ESIC notification on the wage ceiling", "https://dmd.esic.gov.in/information-benefits"],
+      "reported_by": ["https://www.inkl.com/news/is-government-increasing-rs-21-000-wage-ceiling-for-employees-state-insurance-scheme-esic-coverage"]
+    },
+    {
+      "id": "ESIC-FAMILY",
+      "summary": "ESIC medical care extends to the insured person's family, including dependent parents whose income from all sources does not exceed the limit the Central Government prescribes. The current limit was not found.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["Employees' State Insurance Act, 1948, definition of family", "Current Central Government notification on the dependent parents' income limit"],
+      "reported_by": ["https://www.wb.gov.in/acts/act_labour_employees_stateInsurance.pdf (found in search, not opened)", "https://en.vikaspedia.in/viewcontent/social-welfare/social-security/esic-eligibility-in-india-who-is-covered,-who-is-not-and-what-benefits-you-get"]
+    },
+    {
+      "id": "ESIC-PMJAY-ACCESS",
+      "summary": "Under an arrangement between the National Health Authority and ESIC, ESI beneficiaries can use PM-JAY empanelled hospitals, and the reverse. This is about hospital access, not eligibility.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA and ESIC announcement or MoU"],
+      "reported_by": ["https://www.goodreturns.in/amphtml/personal-finance/ayushman-card-eligibility-can-taxpayers-pf-esi-beneficiaries-get-an-ayushman-card-explained-1524547.html"]
+    }
+  ]
+}

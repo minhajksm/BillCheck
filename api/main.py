@@ -5,6 +5,7 @@ import auth
 import bills
 import cases
 import covers
+import discovery
 import lab
 import members
 from models import HealthResponse
@@ -33,6 +34,7 @@ app.include_router(bills.router)
 app.include_router(lab.router)
 app.include_router(members.router)
 app.include_router(covers.router)
+app.include_router(discovery.router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["meta"])

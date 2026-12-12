@@ -105,6 +105,11 @@ class Member(Base):
     phone: Mapped[str | None] = mapped_column(String(16))
     email: Mapped[str | None] = mapped_column(String(254))
     address: Mapped[str | None] = mapped_column(String(300))
+    # What the family says, or confirmed from a document, that the scheme rules
+    # need. Never an identifying number: a card's type, not its number.
+    state: Mapped[str | None] = mapped_column(String(2))
+    ration_card_type: Mapped[str | None] = mapped_column(String(12))
+    esic_status: Mapped[str | None] = mapped_column(String(16))
     created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
@@ -472,6 +477,9 @@ class Cover(Base):
     room_rent_capped: Mapped[bool | None] = mapped_column(Boolean)
     deductible: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     copay_percent: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
+    # "document" when the family confirmed what was read from a policy,
+    # "entered" when they typed it. The document itself is never kept.
+    source: Mapped[str] = mapped_column(String(10), default="entered")
     created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 

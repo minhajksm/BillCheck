@@ -100,3 +100,23 @@ New categories of personal data: identity details, family composition (ration ca
 2. **First release scope:** PM-JAY 70+, MJPJAY, ESIC and policies only, with everything else as "ask the desk"?
 3. **Who verifies** the scheme rules, including the white-ration-card question and the ESIC dependant-parent limit?
 4. **Order:** build policy reading first (it works with the 70+ case now) and add ration card and Aadhaar after the legal read?
+
+## 10. Decisions taken and what is built (2026-12-12)
+
+Decisions: no Aadhaar in v1 (date of birth and state are asked directly); first release is PM-JAY 70+, MJPJAY, ESIC and policies only; rules are prepared strictly and verified by the product owner later.
+
+Built (API only, behind `ENABLE_STACK_OPTIMIZER`):
+
+- `data/rules/eligibility-maharashtra.json`: nine rules, one fact each, worded as the sources word them. Every rule has `check_at` (where to verify it) and `reported_by` (the secondary pages it came from). None has `source` or `verified_on`.
+- `api/eligibility.py`: pure `check_eligibility`. Findings are `likely`, `not_indicated`, `ask_desk` or `needs_info`, never "eligible". A white ration card is always `ask_desk`. A finding resting on an unverified rule has `verified: false`.
+- `api/document_facts.py`, `api/document_prompt.py` and `read_document` on both OCR providers: a policy, a ration card or an ESIC card is read into a few facts. The reader is told never to output an identifying number, and any run of nine or more digits is removed from the reply regardless. Aadhaar is refused as a kind.
+- `PUT/GET /members/{id}/facts` (state, ration card type, ESIC status), `POST /members/{id}/documents/read` (reads, saves nothing, keeps nothing), `GET /members/{id}/eligibility`.
+- Migration `a7c2e94b1d05`: three nullable columns on `members`, and `covers.source` ("entered" or "document").
+
+### How to verify the rules
+For each rule in `eligibility-maharashtra.json`: open the places in `check_at`, confirm the `summary` says what the official text says, then set `source` to the official document (title or URL) and `verified_on` to the date. If the official text differs, fix `summary` first. Rules that are disputed (`MJPJAY-WHITE`, `MJPJAY-STATE`) should be rewritten to the official position. `tests/test_eligibility.py` fails if a rule has a `source` without a date or the reverse.
+
+### Not done
+- App screens for documents, confirm and schemes.
+- The Claude reader for documents has been tested only on its parsing and with the stub. It has not been run against a real model or a real document.
+- Consent step for documents, `site/privacy.html`, and the migration on Supabase.

@@ -33,6 +33,8 @@ from typing import Protocol
 from analysis import AnalysedLine, BillAnalysis, BillHeader, Finding, Structural
 from analysis_prompt import PROMPT
 from db import india_today
+from document_facts import DocumentFacts, DocumentKind, EsicFacts, PolicyFacts, RationCardFacts
+from document_prompt import PROMPT as DOCUMENT_PROMPT
 from lab_analysis import LabAnalysis, LabHeader, LabTest
 from lab_prompt import PROMPT as LAB_PROMPT
 from settings import get_settings
@@ -103,6 +105,8 @@ class OcrProvider(Protocol):
     def read_bill(self, pages: list[BillPage]) -> BillAnalysis: ...
 
     def read_lab_report(self, pages: list[BillPage]) -> LabAnalysis: ...
+
+    def read_document(self, kind: DocumentKind, pages: list[BillPage]) -> DocumentFacts: ...
 
 
 # A sample report, as the lab reader would explain it. Not a real patient or
@@ -239,6 +243,31 @@ STUB_FINDINGS = [
 STUB_DATED = frozenset({"Consultant visit, Dr. A. Mehta"})
 
 
+STUB_DOCUMENTS: dict[str, DocumentFacts] = {
+    "policy": DocumentFacts(
+        seen="policy",
+        title="Group Health Insurance Policy",
+        policy=PolicyFacts(
+            kind="group_policy",
+            insurer="Sample Insurance Co.",
+            sum_insured=500000,
+            room_rent="capped",
+            room_rent_text="1% of sum insured per day",
+            co_pay_percent=10,
+            insured_names=["Sample Name"],
+        ),
+    ),
+    "ration_card": DocumentFacts(
+        seen="ration_card",
+        title="Ration Card",
+        ration_card=RationCardFacts(card_type="orange", card_text="Orange", state="Maharashtra"),
+    ),
+    "esic_card": DocumentFacts(
+        seen="esic_card", title="ESIC Card", esic_card=EsicFacts(role="insured_person")
+    ),
+}
+
+
 class StubOcr:
     """Development and tests: returns one fixed sample analysis, whatever is sent.
 
@@ -309,6 +338,12 @@ class StubOcr:
         )
         return STUB_LAB.model_copy(deep=True)
 
+    def read_document(self, kind: DocumentKind, pages: list[BillPage]) -> DocumentFacts:
+        if not pages:
+            raise OcrError("No pages to read.")
+        logger.warning("Stub OCR: returning a sample %s, not reading the %d page(s) sent", kind, len(pages))
+        return STUB_DOCUMENTS[kind].model_copy(deep=True)
+
 
 def _loggable(request: dict) -> str:
     """The request as sent, with the pages' base64 replaced by its size.
@@ -375,6 +410,14 @@ class ClaudeOcr:
             LAB_PROMPT,
             "Explain this laboratory report and return the JSON object.",
             _parse_lab,
+        )
+
+    def read_document(self, kind: DocumentKind, pages: list[BillPage]) -> DocumentFacts:
+        return self._read(
+            pages,
+            DOCUMENT_PROMPT,
+            f"This should be a {kind.replace('_', ' ')}. Return the JSON object.",
+            lambda text: _parse_document(text, kind),
         )
 
     def _read[T](self, pages: list[BillPage], system: str, instruction: str, parse: Callable[[str], T]) -> T:
@@ -570,6 +613,25 @@ def _parse_lab(text: str) -> LabAnalysis:
         raise OcrError("No test results were found on these pages.")
     logger.info("Read %d lab result(s)%s", len(analysis.tests), " [urgent]" if analysis.urgent else "")
     return analysis
+
+
+def _parse_document(text: str, kind: DocumentKind) -> DocumentFacts:
+    """The document reader's answer, or an OcrError saying why not."""
+    import pydantic
+
+    raw = json.loads(_json_object(text))
+    if raw.get("error"):
+        raise OcrError(str(raw["error"]))
+    try:
+        facts = DocumentFacts.model_validate(raw)
+    except pydantic.ValidationError as exc:
+        raise OcrError(
+            f"The document reader's answer doesn't match its format: {exc}", retryable=True
+        ) from exc
+    if facts.seen != kind:
+        # Readable, and not what the family said it was. Retaking it won't help.
+        raise WrongDocument(f"This looks like {facts.seen}, not {kind}.", document=facts.title)
+    return facts
 
 
 def to_decimal(value: float | None) -> Decimal | None:

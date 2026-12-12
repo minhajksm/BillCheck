@@ -60,6 +60,8 @@ class CoverCreate(BaseModel):
     room_rent_capped: bool | None = None
     deductible: Annotated[Decimal, Field(ge=0, max_digits=12, decimal_places=2)] | None = None
     copay_percent: Annotated[Decimal, Field(ge=0, le=100, max_digits=5, decimal_places=2)] | None = None
+    # Whether the family typed it or confirmed it from a policy document.
+    source: Literal["entered", "document"] = "entered"
 
 
 class CoverOut(CoverCreate):

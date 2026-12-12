@@ -80,6 +80,7 @@ class Settings(BaseSettings):
     # covers what it keeps, and consent is asked for.
     enable_stack_optimizer: bool = False
     stack_rules_path: str = "../data/rules/stack-70plus-maharashtra.json"
+    eligibility_rules_path: str = "../data/rules/eligibility-maharashtra.json"
     # Lets a rule with no source and verification date read as an instruction.
     # For the tests; production refuses to start with it on.
     allow_unverified_stack_rules: bool = False
