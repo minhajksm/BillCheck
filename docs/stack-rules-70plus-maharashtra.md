@@ -29,6 +29,32 @@ The product promise is the **order**: which cover to use first. **No source foun
 7. Does the answer differ for planned versus emergency admission, and for a cancer or cardiac package versus a general one?
 8. Do PM-JAY rates apply when the hospital treats the patient under PM-JAY, with no top-up billing allowed? What does the family still pay?
 
+## Answers supplied by the product owner (2026-12-12)
+
+Answers to open questions 1, 2, 3, 5 and 8, with the sources they cite. They are still secondary (insurer and aggregator blogs, an NDTV Profit article, pmjayhospitals.com). One cited link is a **UAT (test) server** of the Maharashtra scheme site (`mjpjayuat.jeevandayee.gov.in`); do not cite it as a source, find the live official page instead. Status of each: **claimed, not verified.**
+
+| ID | Claim | What still needs checking |
+| --- | --- | --- |
+| COMBINE-NO-DOUBLE | The same rupee cannot be claimed twice. Combining PM-JAY and a private policy for one admission is allowed. | The exact wording in the NHA guidelines and the policy's other-insurance clause. |
+| PKG-NO-BALANCE-BILL | An empanelled hospital admitting under a PM-JAY/MJPJAY package may not bill the patient extra on top of the package rate. | NHA/MJPJAY guidelines. Whether any family-paid upgrade (private room) is allowed *outside* the package. |
+| PKG-GENERAL-WARD | A patient admitted under the package is treated in a general ward, so there is usually no remaining bill for a private policy. | Stated as fact in secondary sources; the primary text must say it. |
+| SECONDARY-CLAIM | If a government scheme settles only part of an admissible bill, the balance can go to a private insurer as a reimbursement claim, subject to policy terms. | Weakest claim here: it conflicts with PKG-NO-BALANCE-BILL unless "partial coverage" is defined. Needs an insurer or IRDAI statement. |
+| MH-JOINT-DESK | In Maharashtra, MJPJAY and PM-JAY run jointly through the same Arogyamitra desk at empanelled hospitals. | Maharashtra State Health Assurance Society notice. |
+| MH-70PLUS-TOPUP | The 70+ card gives the ring-fenced ₹5 lakh senior top-up for PM-JAY packages, on top of MJPJAY's family ₹5 lakh. | Inference from two sources. Earlier searches found the "universal MJPJAY" claim disputed. The top-up's exact relationship to MJPJAY is unconfirmed. |
+| GROUP-PARENTS | Many corporate group policies cover parents, often as a voluntary top-up with a 10% to 20% co-pay. | Employer-specific. The app should ask, not assume. |
+
+### What this suggests the decision actually turns on
+
+If the claims hold, the order is not fixed. It depends on **where and how the patient is admitted**, which the family can answer:
+
+1. **Admitted under the scheme package** (empanelled hospital, general ward, a covered treatment): the scheme takes the whole package, with no balance billing, so little or nothing is left for a private policy.
+2. **Private room, non-empanelled hospital, or a non-covered treatment:** the private or group policy is the one to use, and the 70+ card may not apply at all.
+3. **Both are possible at the hospital:** this is the real "which first" case. It compares the group policy with a 10% to 20% co-pay and room-rent limits against the 70+ cover with no co-pay and a general ward. The family chooses on room preference, not on rule order.
+
+So the optimizer may be a **decision helper keyed on admission type**, not a strict sequencing engine. That is a smaller and more honest product, and a change from the plan's "claim sequence" wording. It should be confirmed before Phase 1 shapes the rule schema around it.
+
+Caveat: "many private corporate hospitals refuse scheme admissions if the family wants a private room" came from a blog and is anecdotal. It should not become a rule.
+
 ## Who has to close these
 
 Someone with health-insurance or scheme-desk experience should answer 1 to 3 from the NHA guidelines and a call to a Maharashtra scheme desk, and put the answers and sources in this file. The engine cannot start until those are done.
