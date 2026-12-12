@@ -566,5 +566,103 @@
     "gallery": "Choose from gallery",
     "file": "Choose a file",
     "fileHint": "A PDF or a photo saved on the phone"
+  },
+  "stack": {
+    "title": "Which cover to use",
+    "entryTitle": "Covers and which to use",
+    "entryBody": "Add the covers {{name}} has, and see what is usually used for an admission.",
+    "guide": "A guide to how these covers usually work, for a person aged 70 or over in Maharashtra. It is not advice: confirm with the hospital's scheme desk or your insurer before admission.",
+    "coversTitle": "Covers",
+    "noCovers": "No covers added yet.",
+    "addCover": "Add a cover",
+    "remove": "Remove",
+    "removeFailed": "Couldn't remove it. Try again.",
+    "seePlan": "See what to use",
+    "coversFailed": "Couldn't load the covers. Try again.",
+    "kinds": {
+      "pmjay_70plus": "Ayushman Vay Vandana (PM-JAY 70+) card",
+      "govt_employee": "CGHS, ECHS or CAPF cover",
+      "group_policy": "Group or employer policy",
+      "personal_policy": "Personal health policy",
+      "super_topup": "Super top-up policy"
+    },
+    "details": {
+      "roomCapped": "Room rent is capped",
+      "roomNotCapped": "No room-rent cap",
+      "coPay": "{{percent}}% co-pay",
+      "deductible": "Deductible {{amount}}"
+    },
+    "form": {
+      "title": "Add a cover",
+      "kind": "What kind of cover is it?",
+      "provider": "Insurer or scheme (optional)",
+      "roomRent": "Does the policy cap room rent?",
+      "deductible": "Deductible in rupees",
+      "coPay": "Co-pay in percent",
+      "yes": "Yes",
+      "no": "No",
+      "notSure": "Not sure",
+      "invalidNumber": "Enter a number.",
+      "invalidPercent": "Enter a number from 0 to 100.",
+      "save": "Add cover",
+      "saveFailed": "Couldn't add it. Try again."
+    },
+    "plan": {
+      "title": "Plan an admission",
+      "admission": "How will the admission happen?",
+      "planned": "Planned",
+      "emergency": "Emergency",
+      "room": "Do you want a private room?",
+      "needAge": "Add {{name}}'s date of birth so the right options can be shown.",
+      "addAge": "Add date of birth",
+      "failed": "Couldn't make the plan. Try again.",
+      "modes": {
+        "out_of_scope": "Not covered yet",
+        "emergency": "Emergency: treatment first",
+        "ask_room_preference": "One answer needed",
+        "scheme_package": "The scheme package is usually the one to use",
+        "private_policy": "A private or group policy is usually the one to use"
+      }
+    },
+    "askDesk": "Ask the Arogyamitra desk at the hospital {{topic}}.",
+    "unverified": "Not checked against an official source yet.",
+    "checkAt": "Where to check: {{where}}",
+    "verifiedOn": "Checked on {{date}}",
+    "questions": {
+      "room_rent_cap": "Remove and add the policy again, saying whether it caps room rent, so we can show how that affects the bill.",
+      "deductible": "Remove and add the super top-up again with its deductible, so we can show where it starts to pay."
+    },
+    "steps": {
+      "out_of_scope": "For now this guide covers people aged 70 or over in Maharashtra.",
+      "one_payer_per_admission": "One admission is usually paid under the scheme package or under a private policy, not both.",
+      "stabilise_first": "In an emergency, get treatment started first. Ask the hospital's Arogyamitra desk to check the scheme within 24 hours instead of waiting to compare covers.",
+      "check_empanelment": "Check that both the hospital and the speciality are listed for the scheme on the National Health Authority hospital search.",
+      "choose_govt_or_pmjay": "With CGHS, ECHS or CAPF cover, a senior usually chooses between that and PM-JAY. Ask which suits this admission.",
+      "use_70plus_card": "For a general-ward stay at a listed hospital, the 70+ card is the one to use.",
+      "get_70plus_card": "For a general-ward stay, a 70+ card can be made if there isn't one yet. Do it before admission if you can.",
+      "get_preauth": "A planned procedure needs the scheme's pre-authorisation first. The hospital's Arogyamitra desk can start it.",
+      "no_balance_bill": "Under an approved package the hospital shouldn't bill extra for covered care. Ask the desk what is covered.",
+      "topup_with_state_cover": "Ask the Arogyamitra desk how the 70+ top-up works together with Maharashtra's MJPJAY cover.",
+      "copay_note": "Your policy has a {{percent}}% co-pay. The 70+ card in a general ward has none, so compare the two.",
+      "private_room_leaves_package": "A private room usually takes the stay out of scheme package billing.",
+      "no_cover_for_private_room": "None of the covers added is a private policy, so a private room would be paid by the family. Add a policy if there is one.",
+      "use_private_policy": "For a private room, the private or group policy is the one to use. Ask the insurer's helpline about cashless approval.",
+      "room_rent_proportionate": "Your policy caps room rent. A costlier room can reduce other room-linked charges in the same proportion. Check the cap with the insurer.",
+      "supertopup_deductible": "The super top-up starts to pay after {{deductible}} of admissible hospital costs in the year."
+    },
+    "topics": {
+      "one_payer_per_admission": "whether a scheme and a private policy can both be used for this admission",
+      "stabilise_first": "whether the scheme can be checked within 24 hours of an emergency admission",
+      "check_empanelment": "whether this hospital and speciality are listed for the scheme",
+      "choose_govt_or_pmjay": "whether CGHS, ECHS or CAPF cover or PM-JAY suits this admission",
+      "use_70plus_card": "whether the 70+ card can be used for this admission",
+      "get_70plus_card": "whether a 70+ card can be made before this admission",
+      "get_preauth": "what pre-authorisation this procedure needs",
+      "no_balance_bill": "whether anything can be billed on top of the package rate",
+      "topup_with_state_cover": "how the 70+ top-up works with Maharashtra's MJPJAY cover",
+      "private_room_leaves_package": "whether a private room takes the stay out of the scheme package",
+      "room_rent_proportionate": "how the room-rent cap affects other charges",
+      "supertopup_deductible": "when the super top-up starts to pay"
+    }
   }
 }

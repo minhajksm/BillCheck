@@ -57,7 +57,7 @@ def test_health(client: TestClient):
     assert response.status_code == 200
     # The app reads `anonymous_accounts` here to decide whether to offer
     # "use it without signing in", so it is part of the contract.
-    assert response.json() == {"status": "ok", "anonymous_accounts": False}
+    assert response.json() == {"status": "ok", "anonymous_accounts": False, "stack_optimizer": False}
 
 
 @pytest.mark.parametrize(

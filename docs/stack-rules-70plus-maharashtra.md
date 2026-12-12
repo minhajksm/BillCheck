@@ -92,3 +92,14 @@ Behind `ENABLE_STACK_OPTIMIZER` (off by default; the routes answer 404 until it 
 - Table `covers` (migration `e5a9c3d17b24`), row level security on. No policy number, Aadhaar or ration-card number is stored.
 
 Before switching it on for families: verified rules in `data/rules`, `site/privacy.html` updated for covers, and a consent step. None of those is done.
+
+## App screens (built)
+
+Shown only when `GET /health` says `stack_optimizer: true`, so the deployed app is unchanged while the API flag is off.
+
+- Member screen: a "Covers and which to use" entry.
+- `members/[memberId]/covers`: the covers, add and remove.
+- `members/[memberId]/covers/new`: kind, provider, room-rent cap, co-pay, deductible.
+- `members/[memberId]/plan`: planned or emergency, private room or not, then the plan.
+- A line resting on a rule with no source and `verified_on` is shown as "Ask the Arogyamitra desk at the hospital …", with a "Not checked against an official source yet" chip and where to check. It is never worded as a statement.
+- Words are in `stack.*` in `en`, `hi` and `mr`. **The Hindi and Marathi were written without a native review and need one before release**, in particular the scheme terms (Arogyamitra, pre-authorisation, co-pay, deductible, top-up).

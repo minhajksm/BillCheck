@@ -294,6 +294,15 @@ export function installFakeApi() {
     stallUpload: false,
     labReports: [] as (typeof SAMPLE_LAB)[],
     members: structuredClone(SAMPLE_MEMBERS),
+    /** Whether GET /health says the cover helper is on. */
+    stackOptimizer: false,
+    covers: [] as Record<string, unknown>[],
+    /** Set to an error code to make the plan fail with it. */
+    failPlan: null as string | null,
+    /** Whether the plan's rules are checked against an official source. */
+    rulesVerified: false,
+    /** The last plan request, so a test can see what the screen asked for. */
+    lastPlanRequest: null as Record<string, unknown> | null,
     /** The last invite code made, so a test can join with it. */
     lastInvite: '',
   };
@@ -379,7 +388,11 @@ export function installFakeApi() {
     switch (`${method} ${path}`) {
       case 'GET /health':
         if (server.healthWaitsFor) await server.healthWaitsFor;
-        return json(200, { status: 'ok', anonymous_accounts: server.anonymousAccounts });
+        return json(200, {
+          status: 'ok',
+          anonymous_accounts: server.anonymousAccounts,
+          stack_optimizer: server.stackOptimizer,
+        });
       case 'POST /auth/otp/request':
         server.lastCode = server.nextCode;
         server.codes.set(body.phone, server.lastCode);
@@ -518,6 +531,74 @@ export function installFakeApi() {
           if (at < 0) return fail(404, 'member_not_found');
           server.members.splice(at, 1);
           return new Response(null, { status: 204 });
+        }
+        const covers = /^\/members\/([^/]+)\/covers(?:\/([^/]+))?$/.exec(path);
+        if (covers) {
+          if (method === 'GET') return json(200, server.covers);
+          if (method === 'POST') {
+            const made = { id: `c-${server.covers.length + 1}`, ...body };
+            server.covers.push(made);
+            return json(201, made);
+          }
+          if (method === 'DELETE') {
+            server.covers = server.covers.filter((c) => c.id !== covers[2]);
+            return new Response(null, { status: 204 });
+          }
+        }
+        if (method === 'POST' && /^\/members\/([^/]+)\/stack$/.test(path)) {
+          server.lastPlanRequest = body;
+          if (server.failPlan) return fail(server.failPlan === 'member_age_needed' ? 400 : 500, server.failPlan);
+          const verified = server.rulesVerified;
+          // A step on a rule nobody has checked comes back as "ask the desk", as the API sends it.
+          const step = (key: string, ruleId: string | null, params: Record<string, string> = {}) =>
+            verified || ruleId === null
+              ? {
+                  key,
+                  confirmed: true,
+                  params,
+                  rule_id: ruleId,
+                  source: verified && ruleId ? ['NHA guidelines'] : [],
+                  verified_on: verified && ruleId ? '2026-12-01' : null,
+                  check_at: ruleId ? ['NHA guidelines'] : [],
+                }
+              : {
+                  key: 'stack.ask_desk',
+                  confirmed: false,
+                  params: { about: key, ...params },
+                  rule_id: ruleId,
+                  source: [],
+                  verified_on: null,
+                  check_at: ['NHA guidelines'],
+                };
+          if (body.admission_type === 'emergency')
+            return json(200, {
+              mode: 'emergency',
+              questions: [],
+              steps: [step('stack.stabilise_first', 'EMERGENCY-STABILISE')],
+            });
+          if (body.wants_private_room === null)
+            return json(200, {
+              mode: 'ask_room_preference',
+              questions: ['stack.q.private_room'],
+              steps: [step('stack.one_payer_per_admission', 'MUTUALLY-EXCLUSIVE')],
+            });
+          if (body.wants_private_room)
+            return json(200, {
+              mode: 'private_policy',
+              questions: [],
+              steps: [
+                step('stack.use_private_policy', null),
+                step('stack.supertopup_deductible', 'SUPERTOPUP-DEDUCTIBLE', { deductible: '500000' }),
+              ],
+            });
+          return json(200, {
+            mode: 'scheme_package',
+            questions: [],
+            steps: [
+              step('stack.use_70plus_card', 'PMJAY70-ELIG'),
+              step('stack.check_empanelment', 'EMPANELMENT-CHECK'),
+            ],
+          });
         }
         const member = /^\/members\/([^/]+)$/.exec(path);
         if (member) {

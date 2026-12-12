@@ -161,7 +161,7 @@ def test_the_plan_needs_the_age(client: TestClient, auth_headers: dict, enabled)
     response = client.post(
         f"/members/{member_id}/stack", json={"admission_type": "planned"}, headers=auth_headers
     )
-    assert response.status_code == 422
+    assert response.status_code == 400
     assert response.json()["detail"]["code"] == "member_age_needed"
 
 
@@ -205,3 +205,9 @@ def test_another_state_or_a_younger_member_is_out_of_scope(
     assert plan(client, auth_headers, member_id, state="ka")["mode"] == "out_of_scope"
     young = papa(client, auth_headers, born="1990-01-01")
     assert plan(client, auth_headers, young)["mode"] == "out_of_scope"
+
+
+def test_health_says_whether_the_helper_is_on(client: TestClient, monkeypatch: pytest.MonkeyPatch):
+    assert client.get("/health").json()["stack_optimizer"] is False
+    monkeypatch.setattr(get_settings(), "enable_stack_optimizer", True)
+    assert client.get("/health").json()["stack_optimizer"] is True

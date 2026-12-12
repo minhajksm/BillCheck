@@ -131,7 +131,7 @@ def stack_plan(
     member = load_member(db, member_id, user)
     age = age_on(member.date_of_birth, india_today())
     if age is None:
-        raise cover_error(422, "member_age_needed")
+        raise cover_error(status.HTTP_400_BAD_REQUEST, "member_age_needed")
     held = db.scalars(select(Cover).where(Cover.member_id == member_id).order_by(Cover.created_at))
     facts = StackFacts(
         age=age,

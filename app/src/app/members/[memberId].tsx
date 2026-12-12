@@ -1,11 +1,12 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useAuth } from '@/auth/auth-context';
 import { AppHeader, IconButton } from '@/components/app-header';
 import { Avatar } from '@/components/avatar';
+import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
 import { Icon, type IconName } from '@/components/icon';
 import { CaseCard, LabReportCard } from '@/components/record-cards';
@@ -15,6 +16,7 @@ import { Text } from '@/components/text';
 import { useToast } from '@/components/toast';
 import { Radius } from '@/constants/theme';
 import { createInvite, deleteMember, readMember, stopFollowing, type Member } from '@/data/members-api';
+import { stackEnabled } from '@/data/stack-api';
 import { useAsync } from '@/hooks/use-async';
 import { usePalette } from '@/hooks/use-palette';
 import { formatDate } from '@/i18n/dates';
@@ -84,6 +86,10 @@ function MemberView({
   const toast = useToast();
   const [inviting, setInviting] = useState(false);
   const [code, setCode] = useState<string | null>(null);
+  const [stack, setStack] = useState(false);
+  useEffect(() => {
+    stackEnabled().then(setStack);
+  }, []);
 
   const invite = async () => {
     setInviting(true);
@@ -139,6 +145,18 @@ function MemberView({
             {code}
           </Text>
         </View>
+      ) : null}
+
+      {stack ? (
+        <Banner
+          tone="indigo"
+          icon="shield"
+          title={t('stack.entryTitle')}
+          body={t('stack.entryBody', { name: member.name })}
+          onPress={() =>
+            router.push({ pathname: '/members/[memberId]/covers', params: { memberId: member.id } })
+          }
+        />
       ) : null}
 
       <Text variant="small" weight="semibold" color="ink2" style={styles.sectionTitle}>

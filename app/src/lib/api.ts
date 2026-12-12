@@ -34,6 +34,7 @@ export type ApiErrorCode =
   | 'upload_limit'
   | 'lab_consent_required'
   | 'lab_report_not_found'
+  | 'member_age_needed'
   | 'unreadable_lab_report'
   // The pages read fine and are something else; `document` says what.
   | 'not_a_bill'

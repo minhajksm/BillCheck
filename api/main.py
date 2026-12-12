@@ -41,4 +41,8 @@ def health() -> HealthResponse:
     # without signing in". Asking rather than carrying its own copy of the
     # setting is what keeps the button from appearing on a server that would
     # refuse it.
-    return HealthResponse(anonymous_accounts=not get_settings().require_sign_in)
+    settings = get_settings()
+    return HealthResponse(
+        anonymous_accounts=not settings.require_sign_in,
+        stack_optimizer=settings.enable_stack_optimizer,
+    )

@@ -33,6 +33,9 @@ class HealthResponse(BaseModel):
     # Whether POST /auth/anonymous will be answered. The app asks before
     # offering "use it without signing in", so the two cannot disagree.
     anonymous_accounts: bool = False
+    # Whether the cover decision helper's routes exist. The app asks before
+    # showing the way in, so it never offers what the server would 404.
+    stack_optimizer: bool = False
 
 
 class LineItem(BaseModel):
