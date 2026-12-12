@@ -151,10 +151,10 @@ function MemberView({
         <Banner
           tone="indigo"
           icon="shield"
-          title={t('stack.entryTitle')}
-          body={t('stack.entryBody', { name: member.name })}
+          title={t('schemes.entryTitle', { name: member.name })}
+          body={t('schemes.entryBody')}
           onPress={() =>
-            router.push({ pathname: '/members/[memberId]/covers', params: { memberId: member.id } })
+            router.push({ pathname: '/members/[memberId]/schemes', params: { memberId: member.id } })
           }
         />
       ) : null}

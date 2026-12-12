@@ -39,6 +39,9 @@ export type ApiErrorCode =
   // The pages read fine and are something else; `document` says what.
   | 'not_a_bill'
   | 'not_a_lab_report'
+  | 'wrong_document'
+  | 'unreadable_document'
+  | 'unknown_document'
   | 'network'
   | 'unknown';
 
@@ -55,7 +58,7 @@ export class ApiError extends Error {
 }
 
 type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   body?: unknown;
   token?: string | null;
 };

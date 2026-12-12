@@ -227,6 +227,40 @@ type Details = {
 const NO_DETAILS: Details = { date_of_birth: null, phone: null, email: null, address: null };
 
 /** The people the signed-in account follows, as GET /members/{id} answers minus what is under them. */
+/** What reading a document finds, as the API's stub reader answers. */
+export const SAMPLE_DOCUMENTS = {
+  ration_card: {
+    seen: 'ration_card',
+    title: 'Ration Card',
+    policy: null,
+    ration_card: { card_type: 'orange', card_text: 'Orange', state: 'Maharashtra' },
+    esic_card: null,
+  },
+  esic_card: {
+    seen: 'esic_card',
+    title: 'ESIC Card',
+    policy: null,
+    ration_card: null,
+    esic_card: { role: 'insured_person' },
+  },
+  policy: {
+    seen: 'policy',
+    title: 'Group Health Insurance Policy',
+    policy: {
+      kind: 'group_policy',
+      insurer: 'Sample Insurance Co.',
+      sum_insured: 500000,
+      room_rent: 'capped',
+      room_rent_text: '1% of sum insured per day',
+      co_pay_percent: 10,
+      deductible: null,
+      insured_names: ['Sample Name'],
+    },
+    ration_card: null,
+    esic_card: null,
+  },
+};
+
 export const SAMPLE_MEMBERS = [
   {
     id: 'm-papa',
@@ -303,6 +337,14 @@ export function installFakeApi() {
     rulesVerified: false,
     /** The last plan request, so a test can see what the screen asked for. */
     lastPlanRequest: null as Record<string, unknown> | null,
+    /** Per member: the state, ration card and ESIC facts, as the API stores them. */
+    facts: {} as Record<string, { state?: string; ration_card_type?: string; esic_status?: string }>,
+    /** What reading each kind of document finds. A test overrides one to change it. */
+    documents: structuredClone(SAMPLE_DOCUMENTS) as Record<string, unknown>,
+    /** Whether the eligibility rules are checked against an official source. */
+    eligibilityVerified: false,
+    /** The last PUT .../facts, so a test can see what was saved. */
+    lastFactsSaved: null as Record<string, unknown> | null,
     /** The last invite code made, so a test can join with it. */
     lastInvite: '',
   };
@@ -531,6 +573,102 @@ export function installFakeApi() {
           if (at < 0) return fail(404, 'member_not_found');
           server.members.splice(at, 1);
           return new Response(null, { status: 204 });
+        }
+        const factsRoute = /^\/members\/([^/]+)\/facts$/.exec(path);
+        if (factsRoute) {
+          const at = server.members.find((m) => m.id === factsRoute[1]);
+          if (!at) return fail(404, 'member_not_found');
+          if (method === 'PUT') {
+            server.facts[at.id] = {
+              ...(body.state ? { state: body.state } : {}),
+              ...(body.ration_card_type ? { ration_card_type: body.ration_card_type } : {}),
+              ...(body.esic_status ? { esic_status: body.esic_status } : {}),
+            };
+            server.lastFactsSaved = body;
+          }
+          const f = server.facts[at.id] ?? {};
+          return json(200, {
+            state: f.state ?? null,
+            ration_card_type: f.ration_card_type ?? null,
+            esic_status: f.esic_status ?? null,
+            date_of_birth: at.date_of_birth ?? null,
+            age: memberOut(at).age,
+          });
+        }
+        if (method === 'POST' && /^\/members\/([^/]+)\/documents\/read$/.test(path)) {
+          const kind = formField(init?.body, 'kind') ?? '';
+          return json(200, server.documents[kind] ?? SAMPLE_DOCUMENTS.policy);
+        }
+        const eligibilityRoute = /^\/members\/([^/]+)\/eligibility$/.exec(path);
+        if (method === 'GET' && eligibilityRoute) {
+          const at = server.members.find((m) => m.id === eligibilityRoute[1]);
+          if (!at) return fail(404, 'member_not_found');
+          const f = server.facts[at.id] ?? {};
+          const age = memberOut(at).age;
+          const verified = server.eligibilityVerified;
+          const reason = (key: string, ruleId: string | null, params: Record<string, string> = {}) => ({
+            key: `eligibility.reason.${key}`,
+            confirmed: ruleId === null || verified,
+            params,
+            rule_id: ruleId,
+            source: verified && ruleId ? ['Official guideline'] : [],
+            verified_on: verified && ruleId ? '2026-12-01' : null,
+            check_at: ruleId ? ['NHA guidelines'] : [],
+          });
+          const finding = (
+            scheme: string,
+            status: string,
+            reasons: ReturnType<typeof reason>[],
+          ) => ({ scheme, status, verified: reasons.every((r) => r.confirmed), reasons });
+          const listed = ['antyodaya', 'annapurna', 'yellow', 'orange'];
+          const pmjay =
+            age == null
+              ? finding('pmjay_70plus', 'needs_info', [reason('age_needed', null)])
+              : age < 70
+                ? finding('pmjay_70plus', 'not_indicated', [reason('under_70', 'PMJAY70-ELIG')])
+                : finding('pmjay_70plus', 'likely', [reason('age_70_or_over', 'PMJAY70-ELIG')]);
+          const card = f.ration_card_type;
+          const mjpjay = !f.state
+            ? finding('mjpjay', 'needs_info', [reason('state_needed', null)])
+            : f.state !== 'MH'
+              ? finding('mjpjay', 'not_indicated', [reason('maharashtra_only', 'MJPJAY-STATE')])
+              : !card
+                ? finding('mjpjay', 'needs_info', [reason('ration_card_needed', null)])
+                : listed.includes(card)
+                  ? finding('mjpjay', 'likely', [
+                      reason('card_type_listed', 'MJPJAY-CARDS', { card }),
+                      reason('desk_checks_documents', 'MJPJAY-DESK'),
+                    ])
+                  : card === 'white'
+                    ? finding('mjpjay', 'ask_desk', [reason('white_card_disputed', 'MJPJAY-WHITE')])
+                    : finding('mjpjay', 'ask_desk', [reason('card_not_listed', 'MJPJAY-CARDS', { card })]);
+          const esic = !f.esic_status
+            ? finding('esic', 'needs_info', [reason('esic_needed', null)])
+            : f.esic_status === 'none'
+              ? finding('esic', 'not_indicated', [reason('not_an_esic_member', null)])
+              : f.esic_status === 'insured_person'
+                ? finding('esic', 'likely', [
+                    reason('esic_insured_person', 'ESIC-WAGE'),
+                    reason('esic_pmjay_hospital_access', 'ESIC-PMJAY-ACCESS'),
+                  ])
+                : finding('esic', 'ask_desk', [reason('esic_dependant_conditions', 'ESIC-FAMILY')]);
+          const questions = [
+            ...(age == null ? ['eligibility.question.date_of_birth'] : []),
+            ...(!f.state ? ['eligibility.question.state'] : []),
+            ...((!f.state || f.state === 'MH') && !card ? ['eligibility.question.ration_card'] : []),
+            ...(!f.esic_status ? ['eligibility.question.esic'] : []),
+          ];
+          return json(200, {
+            findings: [pmjay, mjpjay, esic],
+            held: server.covers.map((c) => ({
+              id: c.id,
+              kind: c.kind,
+              provider: c.provider ?? null,
+              source: c.source ?? 'entered',
+            })),
+            questions,
+            other_schemes_note: 'eligibility.reason.other_schemes',
+          });
         }
         const covers = /^\/members\/([^/]+)\/covers(?:\/([^/]+))?$/.exec(path);
         if (covers) {

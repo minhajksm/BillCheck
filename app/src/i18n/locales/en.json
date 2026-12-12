@@ -569,8 +569,6 @@
   },
   "stack": {
     "title": "Which cover to use",
-    "entryTitle": "Covers and which to use",
-    "entryBody": "Add the covers {{name}} has, and see what is usually used for an admission.",
     "guide": "A guide to how these covers usually work, for a person aged 70 or over in Maharashtra. It is not advice: confirm with the hospital's scheme desk or your insurer before admission.",
     "coversTitle": "Covers",
     "noCovers": "No covers added yet.",
@@ -663,6 +661,161 @@
       "private_room_leaves_package": "whether a private room takes the stay out of the scheme package",
       "room_rent_proportionate": "how the room-rent cap affects other charges",
       "supertopup_deductible": "when the super top-up starts to pay"
+    },
+    "askDeskTitle": "Ask the hospital's Arogyamitra desk",
+    "askDeskIntro": "We haven't checked these against an official source yet, so treat each as a question:",
+    "askDeskItem": "{{topic}}"
+  },
+  "schemes": {
+    "entryTitle": "Find {{name}}'s schemes",
+    "entryBody": "Add a few documents and see which schemes may apply.",
+    "hubTitle": "Schemes",
+    "hubIntro": "Add what you have. Each document is read for a few facts, and only what you confirm is kept.",
+    "about": "About {{name}}",
+    "dob": "Date of birth",
+    "dobMissing": "Not added yet",
+    "dobAdd": "Add date of birth",
+    "dobChange": "Change",
+    "age": "{{age}} years",
+    "state": "State",
+    "stateHome": "Maharashtra",
+    "stateOther": "Another state",
+    "stateMissing": "Not chosen yet",
+    "documents": "Documents (all optional)",
+    "docs": {
+      "ration_card": {
+        "title": "Ration card",
+        "body": "Shows the card colour, which MJPJAY looks at."
+      },
+      "esic_card": {
+        "title": "ESIC card",
+        "body": "Shows whether {{name}} is an insured person or a dependant."
+      },
+      "policy": {
+        "title": "Health insurance policy",
+        "body": "Shows the room-rent cap, co-pay and sum insured."
+      }
+    },
+    "docAdded": "Added: {{what}}",
+    "policiesAdded_one": "{{count}} policy added",
+    "policiesAdded_other": "{{count}} policies added",
+    "add": "Add",
+    "change": "Change",
+    "privacy": "We don't read Aadhaar. A photo is read and then dropped. We keep only the facts you confirm, never a card or policy number.",
+    "seeSchemes": "See schemes that may apply",
+    "byHand": "Fill in by hand instead",
+    "cards": {
+      "antyodaya": "Antyodaya (AAY)",
+      "annapurna": "Annapurna",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "white": "White",
+      "other": "Another kind",
+      "none": "No ration card"
+    },
+    "esic": {
+      "insured_person": "Insured person",
+      "dependant": "Dependant",
+      "none": "Not an ESIC member"
+    },
+    "names": {
+      "pmjay_70plus": "Ayushman Vay Vandana (PM-JAY 70+)",
+      "mjpjay": "MJPJAY (Maharashtra)",
+      "esic": "ESIC"
+    },
+    "labels": {
+      "likely": "Likely",
+      "may_apply": "May apply",
+      "ask_desk": "Ask the desk",
+      "needs_info": "Add a document to check",
+      "not_indicated": "Not indicated"
+    },
+    "facts": {
+      "title": "Fill in by hand",
+      "intro": "Use this if you don't have the paper to hand. You can add the documents later.",
+      "ration": "Ration card",
+      "esic": "ESIC",
+      "save": "Save",
+      "saveFailed": "Couldn't save. Try again."
+    },
+    "doc": {
+      "titles": {
+        "ration_card": "Add a ration card",
+        "esic_card": "Add an ESIC card",
+        "policy": "Add a health policy"
+      },
+      "hintEmpty": "Take a clear photo of the whole page, or choose a file.",
+      "hintCaptured_one": "{{count}} page added. Add more pages or read it.",
+      "hintCaptured_other": "{{count}} pages added. Add more pages or read it.",
+      "read": "Read it",
+      "reading": "Reading the document…",
+      "readingBody": "This takes a short while. The photo is dropped once it is read.",
+      "confirmTitle": "Is this right?",
+      "confirmIntro": "Check what we found and correct anything. Nothing is saved until you say yes.",
+      "noNumber": "We didn't read or save any card or policy number.",
+      "cardType": "Card type",
+      "printed": "Printed on the card: {{text}}",
+      "role": "ESIC membership",
+      "policyKind": "What kind of policy is it?",
+      "insurer": "Insurer",
+      "sumInsured": "Sum insured",
+      "roomRent": "Does it cap room rent?",
+      "roomRentPrinted": "As printed: {{text}}",
+      "coPay": "Co-pay in percent",
+      "deductible": "Deductible in rupees",
+      "insured": "Insured: {{names}}",
+      "save": "Yes, save this",
+      "retake": "Read again",
+      "saveFailed": "Couldn't save. Try again.",
+      "chooseOne": "Choose one to continue."
+    },
+    "errors": {
+      "title": "We couldn't use this document",
+      "wrongDocumentTitle": "This looks like a different document",
+      "wrongDocument": "The pages don't look like the document you chose. Check which one you picked.",
+      "wrongDocumentNamed": "This looks like \"{{document}}\", not the document you chose. Check which one you picked.",
+      "unreadable": "We couldn't read this document. Try again in better light, with the whole page in view."
+    },
+    "result": {
+      "title": "Schemes that may apply",
+      "intro": "What {{name}}'s details and documents point to. These are questions to confirm with the hospital's scheme desk, not decisions.",
+      "unverified": "Not checked against an official source yet",
+      "verifiedOn": "Checked on {{date}}",
+      "checkAt": "Where to check: {{where}}",
+      "nextStep": "Next step",
+      "heldTitle": "Policies we found",
+      "heldDocument": "From a document",
+      "heldEntered": "Added by hand",
+      "noneHeld": "No policy added.",
+      "plan": "What to use for an admission",
+      "failed": "Couldn't check. Try again.",
+      "questions": {
+        "date_of_birth": "Add {{name}}'s date of birth",
+        "state": "Choose {{name}}'s state",
+        "ration_card": "Add {{name}}'s ration card",
+        "esic": "Say whether {{name}} has ESIC"
+      }
+    }
+  },
+  "eligibility": {
+    "reason": {
+      "age_needed": "Add {{name}}'s date of birth to check this.",
+      "under_70": "{{name}} is {{age}}. The 70+ card is reported to start at age 70.",
+      "age_70_or_over": "{{name}} is {{age}}. The 70+ card is reported to be open to anyone aged 70 or over, whatever the income.",
+      "other_cover_does_not_disqualify": "A private policy or ESIC cover is not reported to rule out the 70+ card.",
+      "state_needed": "Choose {{name}}'s state to check this.",
+      "maharashtra_only": "MJPJAY is Maharashtra's scheme. This guide covers Maharashtra only for now.",
+      "ration_card_needed": "Add {{name}}'s ration card to check this.",
+      "card_type_listed": "Ration card type ({{card}}) is reported to be among those MJPJAY lists.",
+      "desk_checks_documents": "The hospital's scheme desk checks the original documents itself.",
+      "white_card_disputed": "Reports differ on whether a white ration card qualifies. Ask the hospital's scheme desk.",
+      "card_not_listed": "Ration card type ({{card}}) isn't one the reports list for MJPJAY. Ask the hospital's scheme desk.",
+      "esic_needed": "Add an ESIC card, or say whether {{name}} has ESIC, to check this.",
+      "not_an_esic_member": "{{name}} isn't an ESIC member, so this doesn't apply.",
+      "esic_insured_person": "Employees covered by ESIC are reported to get medical care for themselves.",
+      "esic_pmjay_hospital_access": "ESIC members are reported to be able to use PM-JAY hospitals too. Ask the desk how.",
+      "esic_dependant_conditions": "A dependent parent may be covered if their income is under a set limit. Ask the ESIC office what the limit is now.",
+      "other_schemes": "Other schemes may also apply. Ask the hospital's scheme desk."
     }
   }
 }

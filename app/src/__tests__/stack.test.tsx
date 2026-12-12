@@ -11,6 +11,7 @@ import {
 import CoversScreen from "@/app/members/[memberId]/covers";
 import NewCoverScreen from "@/app/members/[memberId]/covers/new";
 import PlanScreen from "@/app/members/[memberId]/plan";
+import SchemesHubScreen from "@/app/members/[memberId]/schemes";
 import MemberScreen from "@/app/members/[memberId]";
 import { AuthProvider, useAuth } from "@/auth/auth-context";
 import { ToastProvider } from "@/components/toast";
@@ -49,6 +50,7 @@ const routes = {
   "members/[memberId]/covers": CoversScreen,
   "members/[memberId]/covers/new": NewCoverScreen,
   "members/[memberId]/plan": PlanScreen,
+  "members/[memberId]/schemes": SchemesHubScreen,
 };
 
 let server: ReturnType<typeof installFakeApi>;
@@ -72,17 +74,17 @@ describe("the way in", () => {
     renderRouter(routes, { initialUrl: `/members/${memberId()}` });
     await screen.findByText(server.members[0].name);
     await waitFor(() => expect(server.calls).toContain("GET /health"));
-    expect(screen.queryByText("Covers and which to use")).toBeNull();
+    expect(screen.queryByText("Find Papa's schemes")).toBeNull();
   });
 
-  it("is offered once it is on, and opens the covers", async () => {
+  it("is offered once it is on, and opens the schemes", async () => {
     server.stackOptimizer = true;
     const router = renderRouter(routes, {
       initialUrl: `/members/${memberId()}`,
     });
-    fireEvent.press(await screen.findByText("Covers and which to use"));
+    fireEvent.press(await screen.findByText("Find Papa's schemes"));
     await waitFor(() =>
-      expect(router.getPathname()).toBe(`/members/${memberId()}/covers`),
+      expect(router.getPathname()).toBe(`/members/${memberId()}/schemes`),
     );
   });
 });
@@ -157,19 +159,29 @@ describe("the plan", () => {
     expect(server.lastPlanRequest).toMatchObject({ wants_private_room: false });
   });
 
-  it("shows a rule nobody has checked as a question for the desk, never as a statement", async () => {
+  it("groups rules nobody has checked into one notice of questions for the desk, never statements", async () => {
     renderRouter(routes, { initialUrl: `/members/${memberId()}/plan` });
     fireEvent.press((await screen.findAllByText("No"))[0]);
 
     expect(
-      await screen.findByText(
-        "Ask the Arogyamitra desk at the hospital whether the 70+ card can be used for this admission.",
+      await screen.findByText("Ask the hospital's Arogyamitra desk"),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        "• Whether the 70+ card can be used for this admission",
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        "• Whether this hospital and speciality are listed for the scheme",
       ),
     ).toBeTruthy();
     expect(screen.queryByText(en.stack.steps.use_70plus_card)).toBeNull();
+    // Said once for all of them, not once per line.
     expect(
-      screen.getAllByText("Not checked against an official source yet.").length,
-    ).toBeGreaterThan(0);
+      screen.getAllByText("Not checked against an official source yet."),
+    ).toHaveLength(1);
+    expect(screen.getAllByText(/Where to check/)).toHaveLength(1);
   });
 
   it("states a rule that has been checked, with the date", async () => {

@@ -33,7 +33,10 @@ export type Cover = {
   copayPercent?: number;
 };
 
-export type NewCover = Omit<Cover, "id">;
+export type NewCover = Omit<Cover, "id"> & {
+  /** Typed in by hand, or confirmed from a document. */
+  source?: "entered" | "document";
+};
 
 type ApiCover = {
   id: string;
@@ -89,6 +92,7 @@ export async function addCover(
         room_rent_capped: cover.roomRentCapped ?? null,
         deductible: cover.deductible ?? null,
         copay_percent: cover.copayPercent ?? null,
+        source: cover.source ?? "entered",
       },
     }),
   );

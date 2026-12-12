@@ -18,7 +18,7 @@ import {
   type Plan,
   type PlanStep,
 } from "@/data/stack-api";
-import { lookup, stepText } from "@/data/stack-copy";
+import { lookup, stepName, stepText } from "@/data/stack-copy";
 import { useAsync } from "@/hooks/use-async";
 import { formatDate } from "@/i18n/dates";
 import { ApiError } from "@/lib/api";
@@ -139,12 +139,17 @@ export default function PlanScreen() {
 
 function PlanView({ plan }: { plan: Plan }) {
   const { t } = useTranslation();
+  // Lines resting on a rule nobody has checked are one notice, not a stack of
+  // identical cards: each is a question for the desk, and they say it once.
+  const checked = plan.steps.filter((step) => step.confirmed || !step.ruleId);
+  const unchecked = plan.steps.filter((step) => !step.confirmed && step.ruleId);
   return (
     <View style={styles.plan}>
       <Text weight="bold">{lookup(t, `stack.plan.modes.${plan.mode}`)}</Text>
-      {plan.steps.map((step, index) => (
+      {checked.map((step, index) => (
         <StepCard key={`${step.key}-${index}`} step={step} />
       ))}
+      {unchecked.length > 0 ? <AskDeskCard steps={unchecked} /> : null}
       {plan.questions
         .filter((question) => question !== "stack.q.private_room")
         .map((question) => (
@@ -162,7 +167,40 @@ function PlanView({ plan }: { plan: Plan }) {
   );
 }
 
-/** One line of the plan and what it rests on. */
+/** Every unchecked line under one heading, one chip and one "where to check". */
+function AskDeskCard({ steps }: { steps: PlanStep[] }) {
+  const { t } = useTranslation();
+  const checkAt = [...new Set(steps.flatMap((step) => step.checkAt))];
+  return (
+    <Card style={styles.step}>
+      <Text weight="bold">{t("stack.askDeskTitle")}</Text>
+      <Text variant="small" color="ink2">
+        {t("stack.askDeskIntro")}
+      </Text>
+      {steps.map((step, index) => {
+        const topic = lookup(t, `stack.topics.${stepName(step)}`);
+        return (
+          <Text key={`${step.key}-${index}`}>
+            {"• "}
+            {t("stack.askDeskItem", {
+              topic: topic.charAt(0).toUpperCase() + topic.slice(1),
+            })}
+          </Text>
+        );
+      })}
+      <View style={styles.reference}>
+        <Chip tone="amber" label={t("stack.unverified")} />
+        {checkAt.length > 0 ? (
+          <Text variant="faint" color="ink2">
+            {t("stack.checkAt", { where: checkAt.join("; ") })}
+          </Text>
+        ) : null}
+      </View>
+    </Card>
+  );
+}
+
+/** One checked line of the plan and what it rests on. */
 function StepCard({ step }: { step: PlanStep }) {
   const { t } = useTranslation();
   return (
@@ -177,10 +215,8 @@ function StepCard({ step }: { step: PlanStep }) {
                 date: formatDate(t, step.verifiedOn),
               })}
             />
-          ) : (
-            <Chip tone="amber" label={t("stack.unverified")} />
-          )}
-          {step.checkAt.length > 0 ? (
+          ) : null}
+          {step.checkAt.length > 0 && !step.verifiedOn ? (
             <Text variant="faint" color="ink2">
               {t("stack.checkAt", { where: step.checkAt.join("; ") })}
             </Text>

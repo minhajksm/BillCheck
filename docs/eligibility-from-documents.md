@@ -120,3 +120,16 @@ For each rule in `eligibility-maharashtra.json`: open the places in `check_at`, 
 - App screens for documents, confirm and schemes.
 - The Claude reader for documents has been tested only on its parsing and with the stub. It has not been run against a real model or a real document.
 - Consent step for documents, `site/privacy.html`, and the migration on Supabase.
+
+## 11. App screens built
+
+The flow in section 4 is built in `app/`, behind the same API flag. Renders of the real screens are in `docs/mockups/built/` (overview: `docs/mockups/built-overview.png`).
+
+- **Member screen:** the banner is now "Find {name}'s schemes" and opens the hub.
+- **Hub** (`members/[memberId]/schemes`): date of birth and state, then three optional documents (ration card, ESIC card, policy), then "See schemes that may apply". "Fill in by hand instead" opens `facts`; policies by hand still use the older covers screens.
+- **Document** (`members/[memberId]/documents/[kind]`): take pages, have them read, confirm. Nothing is saved until "Yes, save this". A ration card or ESIC card saves as member facts (the whole set is sent back with the change); a policy saves as a cover with `source: document`.
+- **Result** (`members/[memberId]/eligibility`): each scheme with a label, its reasons, and what they rest on. Missing facts show as next steps.
+- **Design call 1:** a finding resting on an unchecked rule is labelled "May apply", never "Likely". "Likely" needs every rule behind it to have a source and a date. A finding with no rule behind it (for example "not an ESIC member") carries no notice.
+- **Design call 2:** on the plan screen, every unchecked line is one card, with one heading, one chip and one "where to check". Checked lines keep their own cards.
+
+Not built: a "this is a ration card" shortcut on the wrong-document message. The API returns the other document's printed title, not which kind it is, so the screen can only say what it looks like.
