@@ -87,6 +87,18 @@ describe('starting from the home screen', () => {
     expect(screen.getByText('Scan or upload report')).toBeVisible();
   });
 
+  it('lists the members first, then the lab report, then the bill', async () => {
+    signedIn(true);
+    renderRouter(routes, { initialUrl: '/' });
+    await screen.findByText('Got a lab report?');
+
+    const page = JSON.stringify(screen.toJSON());
+    const at = (text: string) => page.indexOf(text);
+    expect(at('Your members')).toBeGreaterThan(-1);
+    expect(at('Your members')).toBeLessThan(at('Got a lab report?'));
+    expect(at('Got a lab report?')).toBeLessThan(at('Have a hospital bill?'));
+  });
+
   it('asks for its own consent first, because sign-up consent covers bills', async () => {
     signedIn(false);
     renderRouter(routes, { initialUrl: '/' });

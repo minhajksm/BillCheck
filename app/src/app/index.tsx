@@ -22,8 +22,8 @@ import { usePalette } from '@/hooks/use-palette';
 import { formatPhone } from '@/lib/phone';
 
 /**
- * Home: the way in to checking a bill or a report, and the people whose
- * bills and reports are kept here.
+ * Home: the people whose bills and reports are kept here, then the way in to
+ * checking a report or a bill.
  */
 export default function HomeScreen() {
   const { t } = useTranslation();
@@ -116,11 +116,6 @@ export default function HomeScreen() {
       </Text>
       <Text color="ink2">{t('home.intro')}</Text>
 
-      <CheckABill />
-      <CheckALabReport consented={user.lab_consent === true} />
-
-      {unfiled.status === 'ready' ? <WaitingToBeFiled unfiled={unfiled.value} /> : null}
-
       <Text variant="small" weight="semibold" color="ink2" style={styles.sectionTitle}>
         {t('home.yourMembers')}
       </Text>
@@ -158,6 +153,13 @@ export default function HomeScreen() {
           onPress={() => router.push('/members/join')}
         />
       </View>
+
+      {unfiled.status === 'ready' ? <WaitingToBeFiled unfiled={unfiled.value} /> : null}
+
+      {/* Under the people, so who is looked after comes first. The report
+          comes before the bill. */}
+      <CheckALabReport consented={user.lab_consent === true} />
+      <CheckABill />
 
       <View style={[styles.tip, { borderColor: palette.line }]}>
         <Text weight="bold">{t('home.planningTitle')}</Text>
