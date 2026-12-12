@@ -75,61 +75,70 @@ export default function CoversScreen() {
   const covers = loaded.value;
   return (
     <Screen header={header}>
-      <Text color="ink2">{t("stack.guide")}</Text>
-      {covers.length === 0 ? (
-        <Text color="ink2">{t("stack.noCovers")}</Text>
-      ) : null}
-      {covers.map((cover) => {
-        const summary = coverSummary(t, cover);
-        return (
-          <Card key={cover.id} style={styles.card}>
-            <View style={styles.text}>
-              <Text weight="bold">
-                {lookup(t, `stack.kinds.${cover.kind}`)}
-              </Text>
-              {cover.provider ? (
-                <Text variant="small">{cover.provider}</Text>
-              ) : null}
-              {summary ? (
-                <Text variant="small" color="ink2">
-                  {summary}
+      <View style={styles.list}>
+        <Text color="ink2">{t("stack.guide")}</Text>
+        {covers.length === 0 ? (
+          <Text color="ink2">{t("stack.noCovers")}</Text>
+        ) : null}
+        {covers.map((cover) => {
+          const summary = coverSummary(t, cover);
+          return (
+            <Card key={cover.id} style={styles.card}>
+              <View style={styles.text}>
+                <Text weight="bold">
+                  {lookup(t, `stack.kinds.${cover.kind}`)}
                 </Text>
-              ) : null}
-            </View>
-            <Button
-              variant="quiet"
-              label={t("stack.remove")}
-              loading={removing === cover.id}
-              onPress={() => remove(cover)}
-            />
-          </Card>
-        );
-      })}
-      <Button
-        variant="secondary"
-        icon="plus"
-        label={t("stack.addCover")}
-        onPress={() =>
-          router.push({
-            pathname: "/members/[memberId]/covers/new",
-            params: { memberId },
-          })
-        }
-      />
-      <Button
-        label={t("stack.seePlan")}
-        onPress={() =>
-          router.push({
-            pathname: "/members/[memberId]/plan",
-            params: { memberId },
-          })
-        }
-      />
+                {cover.provider ? (
+                  <Text variant="small">{cover.provider}</Text>
+                ) : null}
+                {summary ? (
+                  <Text variant="small" color="ink2">
+                    {summary}
+                  </Text>
+                ) : null}
+              </View>
+              <Button
+                variant="quiet"
+                label={t("stack.remove")}
+                loading={removing === cover.id}
+                onPress={() => remove(cover)}
+              />
+            </Card>
+          );
+        })}
+        <Button
+          variant="secondary"
+          icon="plus"
+          label={t("stack.addCover")}
+          onPress={() =>
+            router.push({
+              pathname: "/members/[memberId]/covers/new",
+              params: { memberId },
+            })
+          }
+        />
+        <Button
+          label={t("stack.seePlan")}
+          onPress={() =>
+            router.push({
+              pathname: "/members/[memberId]/plan",
+              params: { memberId },
+            })
+          }
+        />
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { padding: 14, gap: 8 },
-  text: { gap: 2 },
+  list: { gap: 12 },
+  card: {
+    padding: 14,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  text: { gap: 2, flexShrink: 1 },
 });
