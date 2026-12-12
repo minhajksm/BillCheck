@@ -64,3 +64,21 @@ Someone with health-insurance or scheme-desk experience should answer 1 to 3 fro
 - A person verifies the table above and answers the open questions, then fills `verified_on` per rule.
 - Then Phase 1 starts: a rule schema and a pure `plan_stack` function, with tests, loading only rules that carry a source and `verified_on`.
 - Each rule that is wrong or unconfirmed makes the corresponding plan step say "ask the scheme desk" rather than a guessed order.
+
+## Phase 1 decisions (2026-12-12)
+
+Taken from the product owner's second round of answers. Primary sources were still not available to check.
+
+- **Official portals to check against:** `jeevandayee.gov.in` (MJPJAY) and `arogya.maharashtra.gov.in` (Public Health Department). The UAT link is dropped.
+- **PM-JAY and a private policy are treated as mutually exclusive per admission.** No "PM-JAY first, private second on one bill" rule until an NHA or IRDAI circular defines mixed billing. The one documented two-policy case is two *private* indemnity policies (IRDAI Master Circular, 29 May 2024, "Section 13" per the owner; section number not yet checked).
+- **Room preference is a question to the family** ("Do you want a private room?"), not a hospital-refusal rule.
+- **70+ top-up stacking with MJPJAY** stays "ask the Arogyamitra desk" until a Government Resolution or State Health Assurance Society circular settles it.
+- **No hospital lists in the app.** The plan sends the family to the NHA hospital search and tells them to check the hospital *and* the speciality.
+- **Emergency:** "stabilise first, verify empanelment within 24 hours via the Arogyamitra desk", never delay admission to compare covers.
+- **Private policy inputs:** is room rent capped, and what is the super top-up deductible. Proportionate deduction is flagged when room rent is capped.
+
+The owner described Q6 as "verified enough to code". It is coded, but its rules (`ROOM-RENT-PROPORTIONATE`, `SUPERTOPUP-DEDUCTIBLE`, `PLANNED-PREAUTH`, `EMERGENCY-STABILISE`) have no cited primary source yet, so they carry no `verified_on` and the plan renders them as "ask the desk" like the rest.
+
+## Where the code stands
+
+`data/rules/stack-70plus-maharashtra.json` holds the rules; `api/stack.py` is the pure `plan_stack` function; `api/tests/test_stack.py` covers it. Nothing is wired to an endpoint, table or screen. A rule becomes an instruction only when it has both `source` and `verified_on`.

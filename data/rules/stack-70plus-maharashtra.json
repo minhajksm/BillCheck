@@ -1,0 +1,82 @@
+{
+  "_comment": "Rules for the cover decision helper, 70+ parent in Maharashtra. A rule is shown to a family as fact only when it has a `source` and a `verified_on` date. Until then the plan says 'ask the desk' about it. Nothing below is verified yet: see docs/stack-rules-70plus-maharashtra.md.",
+  "rules": [
+    {
+      "id": "PMJAY70-ELIG",
+      "summary": "Everyone aged 70 or over is eligible for AB PM-JAY cover, whatever their income.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["PIB / Cabinet note on 70+ expansion", "NHA guidelines on expansion to 70+"]
+    },
+    {
+      "id": "PMJAY70-CGHS",
+      "summary": "A senior who already has CGHS, ECHS or CAPF cover chooses between that and PM-JAY.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA guidelines on expansion to 70+"]
+    },
+    {
+      "id": "MUTUALLY-EXCLUSIVE",
+      "summary": "One admission is paid under the scheme package or under a private policy, not both. The same rupee is never claimed twice. Phase 1 plans them as exclusive; an official NHA or IRDAI circular on mixed billing is needed before changing that.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA PM-JAY guidelines", "IRDAI Master Circular on Health Insurance Business, 29 May 2024"]
+    },
+    {
+      "id": "PKG-NO-BALANCE-BILL",
+      "summary": "An empanelled hospital may not bill the patient extra on top of an approved package rate.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA PM-JAY guidelines", "jeevandayee.gov.in"]
+    },
+    {
+      "id": "PKG-GENERAL-WARD",
+      "summary": "Scheme packages cover general-ward stay. Choosing a private room takes the admission out of package billing, so a private or group policy is the one to use for that choice.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA PM-JAY guidelines", "jeevandayee.gov.in"]
+    },
+    {
+      "id": "MH-70PLUS-TOPUP",
+      "summary": "How the 70+ Rs 5 lakh top-up stacks with Maharashtra's MJPJAY cover is not settled. Ask the Arogyamitra desk until a Government Resolution or State Health Assurance Society circular says.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["Maharashtra GR or SHAS circular", "arogya.maharashtra.gov.in", "jeevandayee.gov.in"]
+    },
+    {
+      "id": "EMPANELMENT-CHECK",
+      "summary": "Empanelment is per hospital and per speciality. A hospital empanelled for cardiology may not be for oncology. Check on the NHA hospital search; no hospital list is kept in the app.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA Hospital Empanelment Portal, state Maharashtra"]
+    },
+    {
+      "id": "PLANNED-PREAUTH",
+      "summary": "A planned procedure under PM-JAY or MJPJAY needs pre-authorisation before it. High-cost packages (cardiac, oncology, renal) are bound to package rates and need clinical documentation.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA PM-JAY guidelines", "jeevandayee.gov.in"]
+    },
+    {
+      "id": "EMERGENCY-STABILISE",
+      "summary": "In an emergency, stabilise first. Pre-authorisation can be started within 24 hours, so verify empanelment with the Arogyamitra desk then rather than delaying admission to compare covers.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["NHA PM-JAY guidelines", "jeevandayee.gov.in"]
+    },
+    {
+      "id": "ROOM-RENT-PROPORTIONATE",
+      "summary": "If a policy caps room rent and a costlier room is chosen, the insurer cuts the other room-linked charges (surgeon, OT, diagnostics) in the same proportion. Pharmacy and consumables at MRP are not cut.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["The policy wording", "IRDAI Master Circular on Health Insurance Business, 29 May 2024"]
+    },
+    {
+      "id": "SUPERTOPUP-DEDUCTIBLE",
+      "summary": "A super top-up pays only after the year's admissible hospital expenses pass its deductible, whether the family or a base policy paid them.",
+      "source": [],
+      "verified_on": null,
+      "check_at": ["The policy wording"]
+    }
+  ]
+}
